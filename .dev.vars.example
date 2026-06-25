@@ -1,0 +1,9 @@
+# Copy to `.dev.vars` for `wrangler dev` (gitignored). In production set these
+# with `wrangler secret put <NAME>`.
+# Local Postgres (docker compose) — plain TCP, no TLS (DB_SSL stays "false").
+# In prod, set DATABASE_URL to a TLS-requiring connection string and DB_SSL="true".
+DATABASE_URL="postgres://user:pass@localhost:5432/fracfte"
+HMAC_SECRET="dev-hmac-secret-change-me"
+SESSION_SECRET="dev-session-secret-change-me"
+AWS_ACCESS_KEY_ID="not-needed-when-DEV_EMAIL_TO_CONSOLE=true"
+AWS_SECRET_ACCESS_KEY="not-needed-when-DEV_EMAIL_TO_CONSOLE=true"

@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: fracfte
+    ports:
+      - "5432:5432"
+    volumes:
+      # Auto-applies the schema + seed data on first container init.
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - fracfte-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d fracfte"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  fracfte-pgdata:

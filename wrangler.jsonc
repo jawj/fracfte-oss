@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fracfte",
+  "main": "src/index.tsx",
+  "compatibility_date": "2025-01-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Bundle Markdown files as text strings so they can be imported and rendered
+  // at runtime (e.g. src/q-and-a.md served at /q-and-a).
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+
+  // These are example defaults — replace them with your own values before
+  // deploying. For production, override with real values (APP_URL,
+  // DEV_EMAIL_TO_CONSOLE:"false", DB_SSL:"true") via a wrangler environment or
+  // the Cloudflare dashboard. `.dev.vars` overrides these for `wrangler dev`.
+  "vars": {
+    "APP_URL": "https://fte.example.edu",
+    "EMAIL_DOMAIN": "example.edu",
+    "QANDA_URL": "https://example.edu/fte-offers-q-and-a",
+    "DEV_EMAIL_TO_CONSOLE": "false",
+    "DB_SSL": "true",
+    "AWS_REGION": "eu-west-2",
+    "SES_SENDER": "noreply@example.edu",
+    "ORGANISER_EMAILS": "organiser@example.edu"
+  }
+
+  // Secrets (set with `wrangler secret put <NAME>`; do NOT commit):
+  //   DATABASE_URL  (e.g. postgres://user:pass@host/db — prod should require TLS),
+  //   HMAC_SECRET, SESSION_SECRET, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+}
